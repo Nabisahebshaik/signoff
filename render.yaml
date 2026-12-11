@@ -1,6 +1,6 @@
 # Render Blueprint: New + > Blueprint > pick this repo.
-# DATABASE_URL: paste the "Internal Database URL" of any Render Postgres you have.
-# SignOff keeps its tables in the "signoff" schema, so it can safely share a database with other apps.
+# Uses an existing Render Postgres (retinalens-db) in the same workspace.
+# SignOff keeps its tables in its own "signoff" schema, so it never touches the other app's tables.
 services:
   - type: web
     name: signoff
@@ -12,7 +12,9 @@ services:
     healthCheckPath: /health
     envVars:
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: retinalens-db
+          property: connectionString
       - key: PG_SCHEMA
         value: signoff
       - key: SESSION_SECRET
