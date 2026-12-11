@@ -1,0 +1,23 @@
+# Render Blueprint: New + > Blueprint > pick this repo.
+# DATABASE_URL: paste the "Internal Database URL" of any Render Postgres you have.
+# SignOff keeps its tables in the "signoff" schema, so it can safely share a database with other apps.
+services:
+  - type: web
+    name: signoff
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install --omit=optional
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: PG_SCHEMA
+        value: signoff
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DEMO_EMAIL
+        value: demo@signoff.app
+      - key: DEMO_PASSWORD
+        value: demo1234
